@@ -1281,6 +1281,242 @@ a:hover {
     }
 }
 
+/* ===== ПЗ №16: CRUD-модуль проектов ===== */
+
+.toolbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.toolbar .pz-section__lead code,
+.project-legend code,
+.notice code,
+.pitch code {
+    font-family: var(--font-mono);
+    font-size: .78rem;
+    color: var(--accent-2);
+}
+
+.breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: .82rem;
+}
+
+.breadcrumbs a {
+    color: var(--muted);
+}
+
+.breadcrumbs a:hover {
+    color: var(--accent-2);
+}
+
+.projects-table {
+    min-width: 580px;
+}
+
+.projects-table td {
+    vertical-align: middle;
+}
+
+.project-cell {
+    min-width: 220px;
+}
+
+.project-cell .req-id {
+    display: block;
+    margin-bottom: 2px;
+}
+
+.projects-table .project-name {
+    color: var(--text);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.projects-table .project-name:hover {
+    color: var(--accent-2);
+}
+
+.project-desc {
+    max-width: 300px;
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.45;
+}
+
+.projects-table th,
+.projects-table td {
+    padding: 11px 11px;
+}
+
+.author-login {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: .71rem;
+    line-height: 1.45;
+    color: var(--text-soft);
+}
+
+.bugs-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 24px;
+    padding: 0 7px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(87, 217, 163, .08);
+    color: #7fe6bd;
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    font-weight: 700;
+}
+
+.bugs-badge--has {
+    border-color: rgba(255, 138, 138, .28);
+    background: rgba(255, 138, 138, .1);
+    color: #ffb3b3;
+}
+
+.row-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    width: 104px;
+}
+
+.row-actions .btn {
+    width: 100%;
+    padding: 6px 10px;
+    font-size: .78rem;
+}
+
+.row-actions .inline-form {
+    width: 100%;
+}
+
+.inline-form {
+    display: inline;
+    margin: 0;
+}
+
+.btn--danger {
+    border-color: rgba(255, 138, 138, .28);
+    background: rgba(255, 138, 138, .08);
+    color: #ffb3b3;
+}
+
+.btn--danger:hover:not(:disabled) {
+    border-color: rgba(255, 138, 138, .5);
+    background: rgba(255, 138, 138, .16);
+    color: #ffd0d0;
+}
+
+.btn--danger:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.project-legend {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-soft);
+}
+
+.project-view__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px 20px;
+    margin-bottom: 18px;
+}
+
+.project-view__head > div:first-child {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.project-view .data-table {
+    min-width: 0;
+}
+
+.project-view .data-table th,
+.project-view .data-table td {
+    padding: 10px 9px;
+}
+
+.project-view .data-table td:last-child,
+.project-view .data-table th:last-child {
+    white-space: nowrap;
+}
+
+.project-view__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+.tile__value--small {
+    font-family: var(--font-mono);
+    font-size: .92rem;
+    word-break: break-all;
+}
+
+.notice {
+    margin: 0 0 22px;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: .84rem;
+    line-height: 1.55;
+}
+
+.notice--ok {
+    border-color: rgba(87, 217, 163, .28);
+    background: var(--ok-bg);
+    color: #9df0cd;
+}
+
+.notice--warn {
+    border-color: rgba(230, 180, 92, .3);
+    background: rgba(230, 180, 92, .08);
+    color: var(--accent-2);
+}
+
+.notice--info {
+    border-color: rgba(143, 180, 255, .25);
+    background: rgba(143, 180, 255, .08);
+    color: #b9cdfc;
+}
+
+.empty-state {
+    margin: 0;
+    padding: 18px;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: .88rem;
+}
+
+@media (max-width: 820px) {
+    .toolbar,
+    .project-view__head {
+        flex-direction: column;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     * {
         transition: none !important;

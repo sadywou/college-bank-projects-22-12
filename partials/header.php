@@ -49,6 +49,8 @@ $csrfValue    = csrf_token();
                    href="profile_edit.php"<?= $activeNav === 'edit' ? ' aria-current="page"' : '' ?>>Редактирование</a>
                 <a class="sidenav__link<?= $activeNav === 'bughunter' ? ' is-active' : '' ?>"
                    href="bughunter.php"<?= $activeNav === 'bughunter' ? ' aria-current="page"' : '' ?>>BugHunter · ПЗ №13</a>
+                <a class="sidenav__link<?= $activeNav === 'projects' ? ' is-active' : '' ?>"
+                   href="projects.php"<?= $activeNav === 'projects' ? ' aria-current="page"' : '' ?>>Проекты · ПЗ №16</a>
             </nav>
 
             <div class="sidebar__foot">

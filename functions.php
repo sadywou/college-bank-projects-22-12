@@ -67,7 +67,7 @@ function require_login(): int
 function find_user(int $id): ?array
 {
     $stmt = db()->prepare(
-        'SELECT id, email, name, bio, skills, created_at
+        'SELECT id, email, name, bio, skills, role, created_at
          FROM users
          WHERE id = ?'
     );
@@ -75,6 +75,24 @@ function find_user(int $id): ?array
     $user = $stmt->fetch();
 
     return $user === false ? null : $user;
+}
+
+/**
+ * Текущий пользователь из сессии (или null для гостя).
+ */
+function current_user(): ?array
+{
+    $userId = current_user_id();
+
+    return $userId === null ? null : find_user($userId);
+}
+
+/**
+ * Проверка роли администратора (используется для прав на проекты BugHunter).
+ */
+function user_is_admin(?array $user): bool
+{
+    return $user !== null && ($user['role'] ?? 'user') === 'admin';
 }
 
 function csrf_token(): string
